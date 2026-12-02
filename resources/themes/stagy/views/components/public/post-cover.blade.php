@@ -15,7 +15,7 @@
 
 <div {{ $attributes->class(['relative overflow-hidden', $background => ! $cover]) }}>
     @if ($cover)
-        <img src="{{ $cover->url }}" @if ($cover->srcset) srcset="{{ $cover->srcset }}" sizes="{{ $sizes }}" @endif alt="{{ $cover->alt_text ?? '' }}" loading="lazy" decoding="async" class="size-full object-cover">
+        <img src="{{ $cover->url }}" @if ($cover->srcset) srcset="{{ $cover->srcset }}" sizes="{{ $sizes }}" @endif alt="{{ $cover->alt_text ?? '' }}" loading="lazy" decoding="async" class="size-full object-cover object-left">
     @else
         <span class="absolute inset-0 grid place-items-center px-6 text-center text-xs tracking-[0.06em] {{ $foreground }}" aria-hidden="true">{{ $post->categories->first()?->name ?? __('theme::site.blog.cover') }}</span>
     @endif

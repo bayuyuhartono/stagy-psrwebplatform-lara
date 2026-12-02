@@ -48,7 +48,7 @@
         <x-public.container as="section" class="pb-6">
             <a href="{{ $postUrl($featured) }}" class="group flex flex-wrap overflow-hidden rounded-[1.75rem] border border-public-line bg-public-paper transition hover:border-public-accent">
                 <x-public.post-cover :post="$featured" sizes="(min-width: 1024px) 36rem, 100vw" class="min-h-64 flex-[1.2_1_22rem]">
-                    <x-public.badge tone="paper" class="absolute top-5 left-5">{{ __('theme::site.blog.latest') }}</x-public.badge>
+                    <x-public.badge tone="paper" class="absolute top-5 right-5">{{ __('theme::site.blog.latest') }}</x-public.badge>
                 </x-public.post-cover>
                 <div class="flex min-w-0 flex-[1_1_20rem] flex-col justify-center gap-4 p-[clamp(1.5rem,4vw,2.75rem)]">
                     <span class="text-xs tracking-[0.06em] text-public-accent">{{ collect([$featured->categories->first()?->name, $postDate($featured)])->filter()->join(' · ') }}</span>
