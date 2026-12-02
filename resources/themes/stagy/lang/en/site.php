@@ -97,6 +97,7 @@ return [
         'related' => 'More recent articles',
         'read_also' => 'Read also',
         'all_articles' => 'All articles',
+        'archive_intro' => ':term articles on registration, check-in and guest management for event organisers.',
         'cover' => 'Article cover',
     ],
 

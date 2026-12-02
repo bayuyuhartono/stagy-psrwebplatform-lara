@@ -51,6 +51,7 @@ test('the stagy seed creates the mockup content in Indonesian', function () {
 
     expect($articleBodies->filter(fn (string $body): bool => str_contains($body, '[Isi artikel lengkap'))->all())->toBe([])
         ->and($articleBodies->every(fn (string $body): bool => ! str_starts_with($body, '---') && ! str_starts_with($body, '# ')))->toBeTrue()
+        ->and($articleBodies->every(fn (string $body): bool => str_contains($body, '](/')))->toBeTrue()
         ->and(Post::query()->where('slug', 'door-prize-digital-membuat-momen-undian-lebih-seru')->first()->seo->meta_title)->toBe('Door Prize Digital: Bikin Undian Event Lebih Seru')
         ->and(Post::query()->whereNull('cover_image_id')->count())->toBe(0)
         ->and($featureGroups)->toHaveCount(4)
@@ -130,6 +131,20 @@ test('pricing seeded from the older mockup is upgraded once, in every language',
         ->and($extraGuestRow->fresh()->trashed())->toBeTrue()
         ->and($row->fresh()->group_name)->toBe('Tamu & check-in')
         ->and($pricingPage->fresh()->blocks[0]['data'])->toMatchArray(['align' => 'center', 'intro' => 'Paket Basic sampai Enterprise sudah termasuk 200 tamu, sistem, undangan WhatsApp, perangkat check-in, dan tim on-site. Tamu lebih banyak? Tinggal tambah per tamu. Butuh skala atau alur khusus? Pilih paket Custom.']);
+});
+
+test('re-seeding links an untouched article to the product pages but leaves edited ones alone', function () {
+    seedStagySite();
+    $slug = 'door-prize-digital-membuat-momen-undian-lebih-seru';
+    $linked = Post::query()->where('slug', $slug)->value('blocks')[0]['data']['content'];
+    $unlinked = preg_replace('/\[([^\]]+)\]\((\/[^)]*)\)/', '$1', $linked);
+    Post::query()->where('slug', $slug)->first()->update(['blocks' => [['type' => 'rich_text', 'data' => ['content' => $unlinked]]]]);
+    Post::query()->where('slug', 'laporan-kehadiran-yang-membuat-klien-puas')->first()->update(['blocks' => [['type' => 'rich_text', 'data' => ['content' => 'Ditulis ulang di CMS.']]]]);
+
+    $this->seed(\Database\Seeders\StagyBlogSeeder::class);
+
+    expect(Post::query()->where('slug', $slug)->value('blocks')[0]['data']['content'])->toBe($linked)
+        ->and(Post::query()->where('slug', 'laporan-kehadiran-yang-membuat-klien-puas')->value('blocks')[0]['data']['content'])->toBe('Ditulis ulang di CMS.');
 });
 
 test('every seeded page renders', function (string $path, string $expected) {

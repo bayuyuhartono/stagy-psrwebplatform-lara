@@ -28,7 +28,7 @@ Buku tamu digital cuma sebagus data yang ada di dalamnya. Jadi langkah pertama j
 
 Minta daftar tamu dari klien dalam satu file Excel. Minimal ada nama, nomor WhatsApp atau email, dan level tamu seperti VIP atau Regular. Kalau ada, tambahkan instansi atau divisi. Klien biasanya ingin melihat kehadiran per instansi di laporan nanti.
 
-Di Stagy, file itu tinggal di-import. Sebelum disimpan, sistem menunjukkan baris mana yang bermasalah, misalnya nomor kosong atau data dobel. Kamu bisa memperbaikinya sekarang, bukan di meja registrasi saat tamu sudah antre.
+Di Stagy, file itu tinggal [di-import](/fitur#sebelum). Sebelum disimpan, sistem menunjukkan baris mana yang bermasalah, misalnya nomor kosong atau data dobel. Kamu bisa memperbaikinya sekarang, bukan di meja registrasi saat tamu sudah antre.
 
 Bagaimana kalau acaranya terbuka dan tamunya mendaftar sendiri? Itu juga bisa. Tamu mengisi formulir pendaftaran, lalu panitia menyetujui atau menolak tiap pendaftar sebelum undangan dikirim. Cara ini cocok untuk acara korporat yang tetap perlu kurasi.
 
@@ -71,4 +71,4 @@ Begitu acara selesai, data kehadiran sudah lengkap: siapa yang datang, jam berap
 
 ---
 
-Buku tamu digital bukan cuma soal mengganti kertas dengan layar. Yang berubah adalah seluruh alurnya: data tamu rapi sejak awal, antrean di pintu lebih pendek, dan laporan ke klien selesai tanpa lembur. Kalau mau lihat langsung alurnya, dari import daftar tamu sampai laporan kehadiran, tim Stagy bisa tunjukkan dalam satu demo singkat.
+Buku tamu digital bukan cuma soal mengganti kertas dengan layar. Yang berubah adalah seluruh alurnya: data tamu rapi sejak awal, antrean di pintu lebih pendek, dan laporan ke klien selesai tanpa lembur. Kalau mau lihat langsung alurnya, dari import daftar tamu sampai laporan kehadiran, tim Stagy bisa tunjukkan dalam [satu demo singkat](/demo).

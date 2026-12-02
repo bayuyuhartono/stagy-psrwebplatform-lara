@@ -39,7 +39,7 @@
         </x-public.container>
 
         <x-public.container class="pt-8 pb-4">
-            <x-public.post-cover :post="$post" sizes="(min-width: 1200px) 72rem, 100vw" class="aspect-[16/9] rounded-[1.75rem]" />
+            <x-public.post-cover :post="$post" :eager="true" sizes="(min-width: 1200px) 72rem, 100vw" class="aspect-[16/9] rounded-[1.75rem]" />
         </x-public.container>
 
         @if (filled($post->excerpt))

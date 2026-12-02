@@ -98,6 +98,7 @@ return [
         'read_also' => 'Baca juga',
         'all_articles' => 'Semua artikel',
         'cover' => 'Cover artikel',
+        'archive_intro' => 'Artikel :term seputar registrasi, check-in, dan manajemen tamu untuk Event Organizer.',
     ],
 
     'not_found' => [

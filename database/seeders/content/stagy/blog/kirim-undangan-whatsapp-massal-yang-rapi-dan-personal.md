@@ -24,7 +24,7 @@ Tapi ada jebakannya. Kirim 500 pesan yang sama persis, dan tamu akan memperlakuk
 
 "Kepada Yth. Bapak/Ibu" terasa seperti surat edaran. "Halo Pak Budi" terasa seperti undangan.
 
-Kedengarannya sepele, tapi ini yang membedakan undangan dari spam. Di Stagy, template undangan bisa diisi otomatis dengan data tamu, mulai dari nama, instansi, dan level tamu, sampai nama acara dan venue. Kamu menulis satu template, tiap tamu menerima pesan dengan namanya sendiri.
+Kedengarannya sepele, tapi ini yang membedakan undangan dari spam. Di Stagy, [template undangan](/fitur#sebelum) bisa diisi otomatis dengan data tamu, mulai dari nama, instansi, dan level tamu, sampai nama acara dan venue. Kamu menulis satu template, tiap tamu menerima pesan dengan namanya sendiri.
 
 ## Pendek. Benar-benar pendek.
 
@@ -75,4 +75,4 @@ Di dashboard Stagy, status tiap undangan kelihatan. Yang gagal bisa dikirim ulan
 
 ---
 
-Undangan yang baik itu personal, singkat, datang di waktu yang wajar, dan gampang dijawab. Sisanya soal memantau siapa yang belum menerima. Kalau mau lihat seluruh alurnya, dari blast WhatsApp dan email sampai RSVP dan tiket QR, tim Stagy bisa tunjukkan langsung.
+Undangan yang baik itu personal, singkat, datang di waktu yang wajar, dan gampang dijawab. Sisanya soal memantau siapa yang belum menerima. Kalau mau lihat seluruh alurnya, dari blast WhatsApp dan email sampai RSVP dan tiket QR, tim Stagy bisa [tunjukkan langsung](/demo).

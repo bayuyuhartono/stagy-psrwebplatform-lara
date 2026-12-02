@@ -15,7 +15,8 @@ use Illuminate\Support\Carbon;
  * Article bodies and their SEO come from the Markdown files in
  * content/stagy/blog/ (front matter: meta_title, meta_description,
  * focus_keyword). A post still carrying the old placeholder body is filled
- * in; a post the team already rewrote in the CMS is left alone.
+ * in, and so is one still carrying the seeded body from before the articles
+ * linked to the product pages; a post the team rewrote in the CMS is left alone.
  */
 class StagyBlogSeeder extends Seeder
 {
@@ -47,7 +48,7 @@ class StagyBlogSeeder extends Seeder
                 ],
             );
 
-            if (! $post->wasRecentlyCreated && $this->hasPlaceholderBody($post)) {
+            if (! $post->wasRecentlyCreated && ($this->hasPlaceholderBody($post) || $this->hasSeededBodyWithoutLinks($post, $body))) {
                 $post->update(['blocks' => $blocks]);
             }
 
@@ -64,6 +65,18 @@ class StagyBlogSeeder extends Seeder
         $content = (string) data_get($post->blocks, '0.data.content', '');
 
         return collect(self::PLACEHOLDER_MARKERS)->contains(fn (string $marker): bool => str_contains($content, $marker));
+    }
+
+    /**
+     * The body seeded before the articles linked to the product pages: the
+     * current Markdown with its internal links reduced to their text. A post
+     * the team has edited no longer matches and is left alone.
+     */
+    private function hasSeededBodyWithoutLinks(Post $post, string $body): bool
+    {
+        $withoutLinks = (string) preg_replace('/\[([^\]]+)\]\((\/[^)]*)\)/', '$1', $body);
+
+        return $withoutLinks !== $body && data_get($post->blocks, '0.data.content') === $withoutLinks;
     }
 
     /**

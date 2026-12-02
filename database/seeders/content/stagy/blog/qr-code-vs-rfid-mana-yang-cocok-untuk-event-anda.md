@@ -63,10 +63,10 @@ Praktisnya undangan digital tetap didapat, cepatnya RFID di venue juga.
 
 ## Di Stagy, dua-duanya ada
 
-Stagy membuat QR code untuk tiap tamu secara otomatis dan mengirimnya bersama undangan. Check-in QR bisa pakai kamera HP atau scanner.
+Stagy membuat QR code untuk tiap tamu secara otomatis dan mengirimnya bersama undangan. Check-in QR bisa pakai kamera HP atau scanner. Bandingkan isi tiap paket di [halaman harga](/harga).
 
 Untuk RFID, kartu dihubungkan ke data tamu di meja registrasi, lalu dipakai di gate RFID pintu utama. Tap masuk dan tap keluar tercatat, sehingga panitia bisa melihat jumlah tamu yang sedang di dalam dan kehadiran per ruangan. Data dari QR maupun RFID masuk ke laporan yang sama.
 
 ---
 
-Masih belum yakin mana yang cocok? Ceritakan ke tim Stagy jumlah tamumu, berapa hari acaranya, dan seperti apa venue-nya. Biasanya dari tiga hal itu jawabannya sudah kelihatan.
+Masih belum yakin mana yang cocok? [Ceritakan ke tim Stagy](/demo) jumlah tamumu, berapa hari acaranya, dan seperti apa venue-nya. Biasanya dari tiga hal itu jawabannya sudah kelihatan.

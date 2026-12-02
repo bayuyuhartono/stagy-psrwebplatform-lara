@@ -80,6 +80,21 @@ test('category tabs list categories with posts and mark the active one', functio
         ->assertDontSee('Checklist H-7');
 });
 
+test('a category archive has its own title, description and heading', function () {
+    Page::factory()->published()->create(['slug' => 'blog', 'locale' => 'id', 'title' => 'Blog', 'blocks' => [
+        ['type' => 'page_header', 'data' => ['heading' => 'Tips & panduan EO']],
+    ]]);
+    $guides = Category::factory()->create(['name' => 'Panduan', 'slug' => 'panduan', 'locale' => 'id']);
+    blogPost(['title' => 'Cara membuat buku tamu digital'])->categories()->attach($guides);
+
+    $this->get('/blog/category/panduan')
+        ->assertSuccessful()
+        ->assertSee('<title>Panduan · Blog', false)
+        ->assertSee('Artikel Panduan seputar registrasi', false)
+        ->assertSeeInOrder(['<h1', 'Panduan', '</h1>'], false)
+        ->assertDontSee('Tips &amp; panduan EO', false);
+});
+
 test('the CMS page with the listing slug supplies the blog heading and closing blocks', function () {
     Page::factory()->published()->create(['slug' => 'blog', 'locale' => 'id', 'blocks' => [
         ['type' => 'page_header', 'data' => ['eyebrow' => 'Blog', 'heading' => 'Tips untuk EO dari CMS']],
@@ -135,7 +150,7 @@ test('an article uses its cover image when one is set', function () {
     $cover = Media::factory()->create(['alt_text' => 'Meja registrasi']);
     blogPost(['slug' => 'dengan-cover', 'cover_image_id' => $cover->id]);
 
-    $this->get('/blog/dengan-cover')->assertSuccessful()->assertSee('alt="Meja registrasi"', false);
+    $this->get('/blog/dengan-cover')->assertSuccessful()->assertSee('alt="Meja registrasi"', false)->assertSee('fetchpriority="high"', false);
 });
 
 test('administrators can mark a post as featured and give it a cover', function () {

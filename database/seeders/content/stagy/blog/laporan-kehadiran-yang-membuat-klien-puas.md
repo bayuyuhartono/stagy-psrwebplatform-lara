@@ -56,4 +56,4 @@ Semuanya bisa diekspor ke Excel. Tim kamu tinggal menulis ringkasan di halaman d
 
 ---
 
-Kalau laporan untuk klien masih jadi pekerjaan lembur setelah acara, coba lihat contoh laporan kehadiran Stagy. Tim kami bisa tunjukkan laporan yang langsung jadi dari data check-in.
+Kalau laporan untuk klien masih jadi pekerjaan lembur setelah acara, coba lihat [contoh laporan kehadiran Stagy](/fitur#sesudah). Tim kami bisa [tunjukkan laporannya](/demo), langsung jadi dari data check-in.

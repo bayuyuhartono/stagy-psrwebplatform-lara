@@ -10,6 +10,7 @@ class RobotsService
             'User-agent: *',
             'Allow: /',
             'Disallow: /api/',
+            'Disallow: /cms',
             '',
             'Sitemap: '.url('/sitemap.xml'),
             '',

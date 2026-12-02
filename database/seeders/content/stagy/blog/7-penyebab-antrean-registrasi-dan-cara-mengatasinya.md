@@ -36,7 +36,7 @@ Kirim pengingat H-1 yang berisi QR atau link tiket, supaya undangannya ada di ch
 
 Direksi, tamu VIP, peserta umum, semuanya di satu antrean. Satu tamu yang datanya bermasalah, semua orang di belakangnya kena.
 
-Buka beberapa titik check-in dan pisahkan jalur VIP. Karena check-in di Stagy cukup pakai HP, tablet, atau scanner, nambah titik check-in nggak harus nambah banyak biaya.
+Buka beberapa titik check-in dan pisahkan jalur VIP. Karena [check-in di Stagy](/fitur#venue) cukup pakai HP, tablet, atau scanner, nambah titik check-in nggak harus nambah banyak biaya.
 
 ## 4. Masih nulis tangan
 
@@ -66,4 +66,4 @@ Pisahkan saja. Check-in cukup scan, lalu tamu diarahkan ke meja pengambilan bara
 
 Meja registrasi yang cepat itu standar. Kalau mau sedikit lebih, pasang layar welcome di dekat pintu masuk. Begitu tamu check-in, namanya muncul di layar. Tamu VIP biasanya senyum, dan area registrasi jadi terasa lebih hidup daripada sekadar tempat antre.
 
-Kalau penasaran gimana semua ini jalan di satu sistem, mulai dari import tamu sampai layar welcome, tim Stagy senang kasih demo.
+Kalau penasaran gimana semua ini jalan di satu sistem, mulai dari import tamu sampai layar welcome, tim Stagy senang [kasih demo](/demo).

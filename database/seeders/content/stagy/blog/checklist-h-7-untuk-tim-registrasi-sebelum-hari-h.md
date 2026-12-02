@@ -73,4 +73,4 @@ Beberapa hal pasti terjadi, tinggal kapan:
 
 ---
 
-Kalau persiapan registrasi kamu masih tersebar di lima spreadsheet dan tiga grup WhatsApp, coba lihat gimana Stagy menyatukannya: import tamu, undangan, RSVP, sampai check-in hari-H dalam satu dashboard.
+Kalau persiapan registrasi kamu masih tersebar di lima spreadsheet dan tiga grup WhatsApp, coba lihat [gimana Stagy menyatukannya](/cara-kerja): import tamu, undangan, RSVP, sampai check-in hari-H dalam satu dashboard.

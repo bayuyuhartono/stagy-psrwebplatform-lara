@@ -19,14 +19,18 @@
 @endphp
 
 <x-public.layout
-    :page="$introPage"
+    :page="$archive ? null : $introPage"
     :settings="$settings"
     :menu="$menu"
-    :meta-title="$archive ? $archive['term']->name.' — '.__('theme::site.blog.eyebrow') : ($introPage?->title ?? __('theme::site.blog.eyebrow'))"
+    :meta-title="$archive ? $archive['term']->name.' · '.__('theme::site.blog.eyebrow') : ($introPage?->title ?? __('theme::site.blog.eyebrow'))"
+    :meta-description="$archive ? __('theme::site.blog.archive_intro', ['term' => $archive['term']->name]) : null"
     :canonical="$listingCanonical"
     :noindex="$posts->isEmpty()">
 
-    @if ($introBlocks->isNotEmpty())
+    @if ($archive)
+        {{-- An archive gets its own heading so it does not repeat the blog index's H1 and title. --}}
+        @include('public.blocks.page_header', ['data' => ['eyebrow' => __('theme::site.blog.eyebrow'), 'heading' => $archive['term']->name, 'intro' => __('theme::site.blog.archive_intro', ['term' => $archive['term']->name])], 'blockMedia' => null, 'position' => 0])
+    @elseif ($introBlocks->isNotEmpty())
         @include('public.partials.blocks', ['blocks' => [$introBlocks->first()]])
     @else
         @include('public.blocks.page_header', ['data' => ['eyebrow' => __('theme::site.blog.eyebrow'), 'heading' => __('theme::site.blog.heading'), 'intro' => __('theme::site.blog.intro')], 'blockMedia' => null, 'position' => 0])
@@ -47,7 +51,7 @@
     @if ($featured)
         <x-public.container as="section" class="pb-6">
             <a href="{{ $postUrl($featured) }}" class="group flex flex-wrap overflow-hidden rounded-[1.75rem] border border-public-line bg-public-paper transition hover:border-public-accent">
-                <x-public.post-cover :post="$featured" sizes="(min-width: 1024px) 36rem, 100vw" class="min-h-64 flex-[1.2_1_22rem]">
+                <x-public.post-cover :post="$featured" :eager="true" sizes="(min-width: 1024px) 36rem, 100vw" class="min-h-64 flex-[1.2_1_22rem]">
                     <x-public.badge tone="paper" class="absolute top-5 right-5">{{ __('theme::site.blog.latest') }}</x-public.badge>
                 </x-public.post-cover>
                 <div class="flex min-w-0 flex-[1_1_20rem] flex-col justify-center gap-4 p-[clamp(1.5rem,4vw,2.75rem)]">

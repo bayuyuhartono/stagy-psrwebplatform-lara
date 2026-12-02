@@ -11,6 +11,7 @@ use App\Models\Post;
 use App\Models\Role;
 use App\Models\Seo;
 use App\Models\User;
+use App\Models\WebsiteSetting;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Testing\TestResponse;
@@ -113,6 +114,15 @@ test('the home page describes the organization and website', function () {
     $documents = jsonLdDocuments($this->get('/')->assertSuccessful()->assertSee('<meta name="robots" content="index,follow">', escape: false));
 
     expect($documents)->toHaveKeys(['Organization', 'WebSite']);
+});
+
+test('the organization phone number is written in international format', function () {
+    Page::factory()->published()->create(['slug' => 'home']);
+    WebsiteSetting::factory()->create(['group' => 'contact', 'settings' => ['whatsapp' => '0812-8885-5773']]);
+
+    $documents = jsonLdDocuments($this->get('/')->assertSuccessful());
+
+    expect($documents['Organization']['contactPoint']['telephone'])->toBe('+6281288855773');
 });
 
 test('a home page with no CMS content behind it is kept out of the index', function () {

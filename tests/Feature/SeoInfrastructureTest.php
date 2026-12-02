@@ -66,7 +66,7 @@ test('robots allows the website blocks APIs and advertises the sitemap', functio
         ->assertHeader('Content-Type', 'text/plain; charset=UTF-8');
 
     expect($response->getContent())
-        ->toContain("User-agent: *\nAllow: /\nDisallow: /api/")
+        ->toContain("User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /cms")
         ->toContain('Sitemap: '.url('/sitemap.xml'));
 });
 

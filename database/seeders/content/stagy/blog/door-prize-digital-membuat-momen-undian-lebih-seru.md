@@ -38,7 +38,7 @@ Kamu mungkin mikir, "Ya udah, pakai aplikasi spin wheel aja." Bisa, sih. Tapi ka
 
 ## Begini jalannya di Stagy
 
-Di Stagy, door prize bukan fitur terpisah. Ia nempel ke alur yang sama dengan undangan dan check-in.
+Di Stagy, [door prize](/fitur#highlight) bukan fitur terpisah. Ia nempel ke alur yang sama dengan undangan dan check-in.
 
 Tamu datang, scan QR dari undangannya (atau tap kartu RFID) di pintu masuk. Mulai detik itu namanya masuk ke daftar undian hari itu. Panitia nggak perlu ngapa-ngapain.
 
@@ -102,4 +102,4 @@ Bisa, dalam format Excel. Lengkap dengan hadiah dan waktu undiannya, siap untuk 
 
 ---
 
-Kalau event kamu berikutnya masih rencana pakai toples, coba ngobrol dulu sama tim Stagy. Kami bisa tunjukkan alurnya dari undangan sampai nama pemenang muncul di layar.
+Kalau event kamu berikutnya masih rencana pakai toples, coba [ngobrol dulu sama tim Stagy](/demo). Kami bisa tunjukkan alurnya dari undangan sampai nama pemenang muncul di layar.

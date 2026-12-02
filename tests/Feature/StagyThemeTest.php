@@ -40,6 +40,11 @@ function stagyMenu(string $location, string $locale, array $pages): Menu
     return $menu;
 }
 
+test('the generic contact page sends visitors to the request-demo page', function () {
+    $this->get('/contact')->assertStatus(301)->assertRedirect(url('/demo'));
+    $this->get('/en/contact')->assertStatus(301)->assertRedirect(url('/en/demo'));
+});
+
 test('the stagy theme declares its menu locations and settings', function () {
     $manifest = app(ThemeManager::class)->active();
 

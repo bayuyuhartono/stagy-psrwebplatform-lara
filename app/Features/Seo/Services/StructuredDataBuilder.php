@@ -61,7 +61,7 @@ class StructuredDataBuilder
     {
         $settings = $context['settings'];
         $contact = $settings->get('contact', []);
-        $telephone = $contact['phone'] ?? $contact['whatsapp'] ?? null;
+        $telephone = $this->internationalPhone($contact['phone'] ?? $contact['whatsapp'] ?? null);
 
         return array_filter([
             '@context' => 'https://schema.org',
@@ -79,6 +79,21 @@ class StructuredDataBuilder
                 'email' => $contact['email'] ?? null,
             ]) : null,
         ], filled(...));
+    }
+
+    /**
+     * "0812-8885-5773" → "+6281288855773": schema.org expects an international
+     * number; local Indonesian numbers starting with 0 get the 62 country code.
+     */
+    private function internationalPhone(?string $number): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $number);
+
+        if ($digits === '' || $digits === null) {
+            return null;
+        }
+
+        return '+'.(str_starts_with($digits, '0') ? '62'.substr($digits, 1) : $digits);
     }
 
     /**
