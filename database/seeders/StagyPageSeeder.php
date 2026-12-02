@@ -48,9 +48,9 @@ class StagyPageSeeder extends Seeder
     private function seo(): array
     {
         return [
-            'home' => ['meta_title' => 'Stagy · Registrasi & Check-in Event untuk Event Organizer', 'focus_keyword' => 'registrasi event', 'meta_description' => 'Import data tamu, kirim undangan QR lewat WhatsApp & email, lalu check-in tamu di venue dalam satu sistem. Laporan kehadiran siap dikirim ke klien.'],
-            'fitur' => ['meta_title' => 'Fitur Registrasi, Undangan QR & Check-in Event · Stagy', 'focus_keyword' => 'check-in event', 'meta_description' => 'Registrasi online, undangan WhatsApp & email dengan QR, scan QR atau RFID di venue, door prize, sertifikat, dan laporan kehadiran real-time.'],
-            'cara-kerja' => ['meta_title' => 'Cara Kerja Stagy: Dari Data Tamu sampai Laporan', 'focus_keyword' => 'cara kerja', 'meta_description' => 'Empat langkah bersama Stagy: kirim data tamu, undangan terkirim, check-in di venue, dan laporan siap. Tim kami mendampingi Anda sampai hari-H.'],
+            'home' => ['meta_title' => 'Aplikasi Registrasi & Check-in Event untuk EO · Stagy', 'focus_keyword' => 'aplikasi registrasi event', 'meta_description' => 'Aplikasi registrasi event untuk EO: import tamu, undangan QR lewat WhatsApp & email, check-in QR atau RFID di venue, dan laporan kehadiran untuk klien.'],
+            'fitur' => ['meta_title' => 'Fitur Buku Tamu Digital & Check-in QR untuk Event · Stagy', 'focus_keyword' => 'buku tamu digital', 'meta_description' => 'Registrasi online, undangan WhatsApp & email dengan QR, scan QR atau RFID di venue, door prize, sertifikat, dan laporan kehadiran real-time.'],
+            'cara-kerja' => ['meta_title' => 'Cara Kerja Registrasi Event Online dengan Stagy', 'focus_keyword' => 'registrasi event online', 'meta_description' => 'Empat langkah bersama Stagy: kirim data tamu, undangan terkirim, check-in di venue, dan laporan siap. Tim kami mendampingi Anda sampai hari-H.'],
             'harga' => ['meta_title' => 'Harga Paket Registrasi & Check-in Event · Stagy', 'focus_keyword' => 'harga', 'meta_description' => 'Paket registrasi & check-in event dengan harga per event, tanpa langganan. Bandingkan fitur tiap paket dan add-on yang bisa Anda tambahkan.'],
             'faq' => ['meta_title' => 'FAQ Registrasi & Check-in Event · Stagy', 'focus_keyword' => 'faq', 'meta_description' => 'Jawaban untuk pertanyaan umum seputar registrasi tamu, undangan QR, check-in di venue, keamanan data, dan paket harga Stagy untuk Event Organizer.'],
             'demo' => ['meta_title' => 'Minta Demo Sistem Registrasi Event · Stagy', 'focus_keyword' => 'demo', 'meta_description' => 'Jadwalkan demo Stagy untuk event klien Anda. Ceritakan perkiraan jumlah tamu dan tanggal acara, lalu tim kami akan menghubungi Anda.'],
@@ -69,7 +69,7 @@ class StagyPageSeeder extends Seeder
             'home' => ['Beranda', [
                 ['type' => 'hero', 'data' => [
                     'badge' => 'Registrasi & check-in untuk Event Organizer',
-                    'heading' => 'Registrasi & check-in event klien Anda, *beres* dalam satu sistem.',
+                    'heading' => 'Aplikasi registrasi & check-in event klien Anda, *beres* dalam satu sistem.',
                     'subheading' => 'Import tamu, kirim undangan QR lewat WhatsApp & email, lalu check-in di venue dengan cepat. Laporan kehadiran siap dikirim ke klien begitu acara selesai.',
                     'primary_action' => ['label' => 'Minta Demo', 'url' => '/demo'],
                     'secondary_action' => ['label' => 'Lihat Paket', 'url' => '/harga'],
@@ -123,7 +123,7 @@ class StagyPageSeeder extends Seeder
             'fitur' => ['Fitur', [
                 ['type' => 'page_header', 'data' => [
                     'eyebrow' => 'Fitur',
-                    'heading' => 'Semua yang dibutuhkan EO, dari undangan sampai *laporan*.',
+                    'heading' => 'Buku tamu digital & check-in QR, dari undangan sampai *laporan*.',
                     'intro' => 'Satu sistem untuk seluruh alur tamu di event klien Anda. Pilih tahap untuk langsung lompat ke fiturnya.',
                     'links' => [
                         ['label' => '01 Sebelum event', 'url' => '#sebelum'],
@@ -167,7 +167,7 @@ class StagyPageSeeder extends Seeder
             'cara-kerja' => ['Cara Kerja', [
                 ['type' => 'page_header', 'data' => [
                     'eyebrow' => 'Cara kerja',
-                    'heading' => 'Empat langkah, dari data tamu sampai *laporan*.',
+                    'heading' => 'Cara kerja registrasi event: empat langkah, dari data tamu sampai *laporan*.',
                     'intro' => 'Anda fokus ke klien dan acaranya. Urusan daftar tamu, undangan, dan check-in kami yang urus.',
                 ]],
                 ['type' => 'steps', 'data' => [

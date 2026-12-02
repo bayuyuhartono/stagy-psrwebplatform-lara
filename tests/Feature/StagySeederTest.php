@@ -152,7 +152,7 @@ test('every seeded page renders', function (string $path, string $expected) {
 
     $this->get($path)->assertSuccessful()->assertSee($expected, false);
 })->with([
-    'home' => ['/', 'Registrasi &amp; check-in event klien Anda'],
+    'home' => ['/', 'Aplikasi registrasi &amp; check-in event klien Anda'],
     'features' => ['/fitur', 'Tamu terdata, undangan terkirim'],
     'how it works' => ['/cara-kerja', 'Tim on-site · 3 alat tap ID card'],
     'pricing' => ['/harga', 'Rp12 juta'],
