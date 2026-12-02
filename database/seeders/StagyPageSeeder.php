@@ -230,7 +230,7 @@ class StagyPageSeeder extends Seeder
                         ['question' => 'Berapa lama setup sebelum event?', 'answer' => 'Persiapan dimulai setelah pembayaran pertama dan data awal tamu kami terima. Data final tamu paling lambat H-3, perubahan kecil masih bisa sampai H-1.'],
                         ['question' => 'Bisa custom desain undangan & e-ticket?', 'answer' => 'Bisa, di semua paket. Desain undangan dan e-ticket kami sesuaikan dengan tema acara klien.'],
                         ['question' => 'Bisa pakai branding EO atau klien?', 'answer' => 'Bisa, di semua paket. Logo dan warna EO atau klien bisa dipasang di undangan, e-ticket, dan layar welcome.'],
-                        ['question' => 'Bagaimana sistem pembayarannya?', 'answer' => 'Pembayaran dibagi tiga: 50% saat konfirmasi, 40% sebelum hari acara, dan 10% setelah laporan diserahkan. Harga belum termasuk PPN bila berlaku.'],
+                        ['question' => 'Bagaimana sistem pembayarannya?', 'answer' => 'Pembayaran dibagi dua: 50% saat konfirmasi dan 50% sebelum hari acara. Harga belum termasuk PPN bila berlaku.'],
                     ],
                 ]],
             ]],

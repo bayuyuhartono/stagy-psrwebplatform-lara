@@ -409,7 +409,7 @@ class StagyEnglishSeeder extends Seeder
                         ['question' => 'How long does setup take before the event?', 'answer' => 'Preparation starts once we receive the first payment and the initial guest data. The final guest list is due three days before the event; small changes are possible until the day before.'],
                         ['question' => 'Can the invitation & e-ticket design be customised?', 'answer' => 'Yes, on every plan. We match the invitation and e-ticket design to the client’s event theme.'],
                         ['question' => 'Can we use the organiser’s or client’s branding?', 'answer' => 'Yes, on every plan. The organiser’s or client’s logo and colours can go on invitations, e-tickets and the welcome screen.'],
-                        ['question' => 'How does payment work?', 'answer' => 'Payment comes in three parts: 50% on confirmation, 40% before the event day and 10% after the report is handed over. Prices exclude VAT where applicable.'],
+                        ['question' => 'How does payment work?', 'answer' => 'Payment comes in two parts: 50% on confirmation and 50% before the event day. Prices exclude VAT where applicable.'],
                     ],
                 ]],
             ]],
