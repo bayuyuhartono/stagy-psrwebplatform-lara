@@ -52,6 +52,7 @@ test('the stagy seed creates the mockup content in Indonesian', function () {
     expect($articleBodies->filter(fn (string $body): bool => str_contains($body, '[Isi artikel lengkap'))->all())->toBe([])
         ->and($articleBodies->every(fn (string $body): bool => ! str_starts_with($body, '---') && ! str_starts_with($body, '# ')))->toBeTrue()
         ->and(Post::query()->where('slug', 'door-prize-digital-membuat-momen-undian-lebih-seru')->first()->seo->meta_title)->toBe('Door Prize Digital: Bikin Undian Event Lebih Seru')
+        ->and(Post::query()->whereNull('cover_image_id')->count())->toBe(0)
         ->and($featureGroups)->toHaveCount(4)
         ->and($featureGroups->every(fn (array $block): bool => filled($block['data']['media_id'] ?? null)))->toBeTrue();
 

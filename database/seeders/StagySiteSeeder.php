@@ -24,6 +24,7 @@ class StagySiteSeeder extends Seeder
             StagyBlogSeeder::class,
             StagyEnglishSeeder::class,
             StagyFeatureScreenshotsSeeder::class,
+            StagyBlogCoversSeeder::class,
             // Upgrades pricing seeded from an older mockup; a no-op on fresh data.
             StagyPricingUpgradeSeeder::class,
         ]);
