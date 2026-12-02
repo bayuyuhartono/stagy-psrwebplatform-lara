@@ -51,7 +51,8 @@ class PricingCatalog
         /** @var PricingComparisonRow $row */
         foreach ($this->pricing->ordered(PricingComparisonRow::class, $locale) as $row) {
             $cells = array_map(fn (string $planId): bool|string => $this->cell($row->values[$planId] ?? false), $planIds);
-            $isUniform = count($planIds) > 1 && count(array_unique($cells, SORT_REGULAR)) === 1;
+            // Compare strictly: a loose compare treats "Add-on" and ✓ (true) as equal.
+            $isUniform = count($planIds) > 1 && count(array_unique(array_map(fn (bool|string $cell): string => json_encode($cell), $cells))) === 1;
 
             if ($isUniform) {
                 if ($cells[0] === true) {

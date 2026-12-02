@@ -34,7 +34,7 @@ class StorePricingPlanRequest extends FormRequest
         return [
             'name' => [$presence, 'string', 'max:80'],
             'tagline' => ['nullable', 'string', 'max:160'],
-            'price' => [$presence, 'integer', 'min:0', 'max:1000000000000'],
+            'price' => [$required ? 'present' : 'sometimes', 'nullable', 'integer', 'min:0', 'max:1000000000000'],
             'extra_guest_price' => ['nullable', 'integer', 'min:0', 'max:1000000000'],
             'features' => [$required ? 'present' : 'sometimes', 'array', 'max:20'],
             'features.*' => ['string', 'max:200'],

@@ -35,7 +35,7 @@ test('the English site has its own content, menus and pricing', function () {
         ->assertSuccessful()
         ->assertSee('<meta name="robots" content="index,follow">', escape: false)
         ->assertSee('How It Works')
-        ->assertSee('IDR 8.1 million')
+        ->assertSee('IDR 8.5 million')
         ->assertDontSee('Minta Demo');
 
     $this->get('/en/pricing')

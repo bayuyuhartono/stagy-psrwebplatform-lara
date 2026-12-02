@@ -8,8 +8,9 @@ use App\Models\PricingPlan;
 use Illuminate\Database\Seeder;
 
 /**
- * Stagy's three plans, comparison table and add-ons in Indonesian, from the
- * mockup's pricing page. Skipped entirely once any Indonesian plan exists.
+ * Stagy's four plans, comparison table and add-ons in Indonesian, from the
+ * mockup's pricing page plus a Custom plan quoted per event (no price).
+ * Skipped entirely once any Indonesian plan exists.
  *
  * The mockup's "Tim on-site tambahan: Add-on" comparison row is left out: it is
  * the same for every plan, so it would be listed under "included in every plan",
@@ -31,11 +32,14 @@ class StagyPricingSeeder extends Seeder
             ['Basic', '200 tamu termasuk · scan QR', 4_000_000, 2_500, 'Tim on-site · 2 QR scanner', false, null, 'Pilih Basic', [
                 'Sistem registrasi, QR & dashboard', 'Undangan WhatsApp untuk 200 tamu', '2 QR scanner', 'Tim on-site', 'Sertifikat PDF otomatis', 'Laporan & export Excel',
             ]],
-            ['Professional', '200 tamu termasuk · tap ID card', 8_100_000, 17_500, 'Tim on-site · 3 alat tap ID card', true, 'Paling Populer', 'Pilih Professional', [
+            ['Professional', '200 tamu termasuk · tap ID card', 8_500_000, 17_500, 'Tim on-site · 3 alat tap ID card', true, 'Paling Populer', 'Pilih Professional', [
                 'Semua fitur Basic, plus:', 'ID card + lanyard untuk tiap tamu', '3 alat tap kartu, tamu cukup tap ID card', 'Door prize di layar besar', 'QR scanner cadangan',
             ]],
-            ['Enterprise', '200 tamu termasuk · gate otomatis', 11_600_000, 27_500, 'Tim on-site · gate otomatis', false, null, 'Konsultasi Enterprise', [
+            ['Enterprise', '200 tamu termasuk · gate otomatis', 12_000_000, 27_500, 'Tim on-site · gate otomatis', false, null, 'Konsultasi Enterprise', [
                 'Semua fitur Professional, plus:', 'Gate otomatis, tamu lewat tanpa berhenti', 'ID card gate otomatis + lanyard + hardcase untuk tiap tamu', 'Alat tap kartu di meja bantuan',
+            ]],
+            ['Custom', 'Untuk event besar atau kebutuhan khusus', null, null, 'Tim on-site · disesuaikan skala acara', false, null, 'Konsultasi Custom', [
+                'Jumlah tamu & titik check-in sesuai kebutuhan', 'Kombinasi scan QR, tap ID card, dan gate otomatis', 'Event multi-hari atau multi-lokasi', 'Integrasi & fitur khusus sesuai kebutuhan', 'Branding penuh untuk halaman & layar event',
             ]],
         ])->map(fn (array $plan, int $position): PricingPlan => PricingPlan::query()->create([
             ...PricingPlan::translationDefaults('id'),
@@ -45,38 +49,37 @@ class StagyPricingSeeder extends Seeder
         ]));
 
         $comparison = [
-            'Tamu & harga' => [
-                ['Tamu termasuk', '200', '200', '200'],
-                ['Tambahan per tamu', 'Rp2.500', 'Rp17.500', 'Rp27.500'],
-                ['Cara check-in', 'Scan QR', 'Tap ID card', 'Gate otomatis'],
+            'Tamu & check-in' => [
+                ['Tamu termasuk', '200', '200', '200', 'Sesuai kebutuhan'],
+                ['Cara check-in', 'Scan QR', 'Tap ID card', 'Gate otomatis', 'QR / ID card / gate'],
             ],
             'Registrasi & undangan' => [
-                ['Import data tamu dari Excel', self::YES, self::YES, self::YES],
-                ['Link registrasi online + persetujuan', self::YES, self::YES, self::YES],
-                ['Level tamu VVIP / VIP / Regular', self::YES, self::YES, self::YES],
-                ['Undangan WhatsApp', '200 tamu', '200 tamu', '200 tamu'],
-                ['RSVP + e-ticket QR', self::YES, self::YES, self::YES],
+                ['Import data tamu dari Excel', self::YES, self::YES, self::YES, self::YES],
+                ['Link registrasi online + persetujuan', self::YES, self::YES, self::YES, self::YES],
+                ['Level tamu VVIP / VIP / Regular', self::YES, self::YES, self::YES, self::YES],
+                ['Undangan WhatsApp', '200 tamu', '200 tamu', '200 tamu', 'Sesuai kebutuhan'],
+                ['RSVP + e-ticket QR', self::YES, self::YES, self::YES, self::YES],
             ],
             'Check-in di venue' => [
-                ['QR scanner', '2', '1 (cadangan)', '1 (cadangan)'],
-                ['Alat tap kartu', self::NO, '3', self::NO],
-                ['Gate otomatis (tamu lewat tanpa berhenti)', self::NO, self::NO, self::YES],
-                ['ID card + lanyard', 'Add-on', 'ID card tap, tiap tamu', 'ID card gate + hardcase, tiap tamu'],
-                ['Layar welcome', self::YES, self::YES, self::YES],
-                ['Check-in per ruangan & sesi', self::YES, self::YES, self::YES],
+                ['QR scanner', '2', '1 (cadangan)', '1 (cadangan)', 'Sesuai kebutuhan'],
+                ['Alat tap kartu', self::NO, '3', self::NO, 'Sesuai kebutuhan'],
+                ['Gate otomatis (tamu lewat tanpa berhenti)', self::NO, self::NO, self::YES, 'Opsional'],
+                ['ID card + lanyard', 'Add-on', 'ID card tap, tiap tamu', 'ID card gate + hardcase, tiap tamu', 'Sesuai kebutuhan'],
+                ['Layar welcome', self::YES, self::YES, self::YES, self::YES],
+                ['Check-in per ruangan & sesi', self::YES, self::YES, self::YES, self::YES],
             ],
             'Momen acara' => [
-                ['Door prize di layar besar', 'Add-on', self::YES, self::YES],
-                ['Notifikasi WhatsApp ke pemenang', 'Add-on', self::YES, self::YES],
-                ['Sertifikat PDF otomatis', self::YES, self::YES, self::YES],
+                ['Door prize di layar besar', 'Add-on', self::YES, self::YES, self::YES],
+                ['Notifikasi WhatsApp ke pemenang', 'Add-on', self::YES, self::YES, self::YES],
+                ['Sertifikat PDF otomatis', self::YES, self::YES, self::YES, self::YES],
             ],
             'Laporan' => [
-                ['Dashboard real-time', self::YES, self::YES, self::YES],
-                ['Laporan harian & per sesi', self::YES, self::YES, self::YES],
-                ['Export Excel', self::YES, self::YES, self::YES],
+                ['Dashboard real-time', self::YES, self::YES, self::YES, self::YES],
+                ['Laporan harian & per sesi', self::YES, self::YES, self::YES, self::YES],
+                ['Export Excel', self::YES, self::YES, self::YES, self::YES],
             ],
             'Tim & dukungan' => [
-                ['Tim on-site saat hari-H', '1 tim', '1 tim', '1 tim'],
+                ['Tim on-site saat hari-H', '1 tim', '1 tim', '1 tim', 'Sesuai kebutuhan'],
             ],
         ];
 

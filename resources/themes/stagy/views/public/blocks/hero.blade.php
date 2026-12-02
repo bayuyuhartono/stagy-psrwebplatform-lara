@@ -1,6 +1,6 @@
 @php($visual = $data['visual'] ?? 'ticket')
-<x-public.container as="section" class="flex flex-wrap items-center gap-14 pt-18 pb-16">
-    <div class="flex min-w-0 flex-[1_1_28.75rem] flex-col gap-6">
+<x-public.container as="section" class="flex flex-wrap items-center gap-8 pt-10 pb-12 md:gap-14 md:pt-18 md:pb-16">
+    <div class="flex min-w-0 flex-[1_1_28.75rem] flex-col gap-5 md:gap-6">
         @if (filled($data['badge'] ?? null))
             <x-public.badge tone="mint" class="self-start">{{ $data['badge'] }}</x-public.badge>
         @endif
@@ -9,17 +9,18 @@
             <p class="max-w-140 leading-[1.8] text-public-muted">{{ $data['subheading'] }}</p>
         @endif
         @if (filled($data['primary_action']['url'] ?? null) || filled($data['secondary_action']['url'] ?? null))
-            <div class="flex flex-wrap gap-3">
+            {{-- Phones: full-width buttons stacked. --}}
+            <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
                 @if (filled($data['primary_action']['url'] ?? null))
-                    <x-public.button :href="$data['primary_action']['url']">{{ $data['primary_action']['label'] ?? '' }}</x-public.button>
+                    <x-public.button :href="$data['primary_action']['url']" class="w-full sm:w-auto">{{ $data['primary_action']['label'] ?? '' }}</x-public.button>
                 @endif
                 @if (filled($data['secondary_action']['url'] ?? null))
-                    <x-public.button :href="$data['secondary_action']['url']" variant="outline">{{ $data['secondary_action']['label'] ?? '' }}</x-public.button>
+                    <x-public.button :href="$data['secondary_action']['url']" variant="outline" class="w-full sm:w-auto">{{ $data['secondary_action']['label'] ?? '' }}</x-public.button>
                 @endif
             </div>
         @endif
         @if (filled($data['trust_points'] ?? []))
-            <ul class="flex flex-wrap gap-x-6 gap-y-2.5 text-xs tracking-[0.04em] text-public-muted">
+            <ul class="flex flex-col gap-2 text-xs sm:flex-row sm:flex-wrap sm:gap-x-6 sm:gap-y-2.5 tracking-[0.04em] text-public-muted">
                 @foreach ($data['trust_points'] as $point)
                     <li class="inline-flex items-center gap-2"><x-public.icon name="check" class="size-3.5 text-public-accent" stroke-width="2.6" />{{ $point }}</li>
                 @endforeach

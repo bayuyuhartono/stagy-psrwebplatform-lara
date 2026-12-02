@@ -5,8 +5,8 @@
 @php($locale = app()->getLocale())
 
 @if ($addons->isNotEmpty())
-    <x-public.container as="section" class="flex flex-wrap items-start gap-14 py-22">
-        <div class="flex min-w-0 flex-[1_1_18.75rem] flex-col gap-4">
+    <x-public.container as="section" class="flex flex-wrap items-start gap-x-14 gap-y-5 pt-12 pb-16 md:gap-y-8 md:pt-14 md:pb-22">
+        <div class="flex min-w-0 flex-[1_1_18.75rem] flex-col gap-2.5 md:gap-3.5">
             @if (filled($data['eyebrow'] ?? null))
                 <x-public.eyebrow>{{ $data['eyebrow'] }}</x-public.eyebrow>
             @endif
@@ -17,19 +17,20 @@
                 <p class="text-sm leading-[1.8] text-public-muted">{{ $data['intro'] }}</p>
             @endif
         </div>
-        <div class="min-w-0 flex-[1.6_1_27.5rem] overflow-hidden rounded-[1.375rem] border border-public-line">
+        <div class="min-w-0 flex-[1.6_1_27.5rem] overflow-hidden rounded-[1.125rem] border border-public-line">
             <table class="w-full border-collapse text-left text-sm">
                 <thead>
-                    <tr class="bg-public-mint text-xs tracking-[0.08em] text-public-deep">
-                        <th scope="col" class="px-5 py-3.5 font-normal">{{ __('theme::site.pricing.item') }}</th>
-                        <th scope="col" class="px-5 py-3.5 text-right font-normal">{{ __('theme::site.pricing.price') }}</th>
+                    <tr class="bg-public-ink text-xs tracking-[0.06em] text-white">
+                        <th scope="col" class="px-4.5 py-3.5 font-normal md:px-5.5">{{ __('theme::site.pricing.item') }}</th>
+                        <th scope="col" class="px-4.5 py-3.5 text-right font-normal md:px-5.5">{{ __('theme::site.pricing.price') }}</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach ($addons as $addon)
                         <tr @class(['border-t border-public-mint', 'bg-public-mist' => $loop->even])>
-                            <th scope="row" class="px-5 py-3.5 leading-[1.5] font-normal">{{ $addon->name }}</th>
-                            <td class="px-5 py-3.5 text-right whitespace-nowrap">{{ $prices->format($addon->price, $locale) }} @if (filled($addon->unit))<span class="text-xs text-public-muted">{{ $addon->unit }}</span>@endif</td>
+                            <th scope="row" class="px-4.5 py-3.5 leading-[1.5] font-normal md:px-5.5 md:py-4">{{ $addon->name }}</th>
+                            {{-- Phones: unit on its own line under the price. --}}
+                            <td class="px-4.5 py-3.5 text-right leading-[1.5] whitespace-nowrap md:px-5.5 md:py-4">{{ $prices->format($addon->price, $locale) }} @if (filled($addon->unit))<span class="block text-xs text-public-muted md:inline">{{ $addon->unit }}</span>@endif</td>
                         </tr>
                     @endforeach
                 </tbody>

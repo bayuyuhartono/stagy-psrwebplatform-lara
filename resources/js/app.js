@@ -3345,7 +3345,7 @@ if (pricingManager) {
             fields: [
                 { key: 'name', label: 'Name', required: true },
                 { key: 'tagline', label: 'Tagline', placeholder: '200 tamu termasuk · scan QR' },
-                { key: 'price', label: 'Starting price (Rp)', type: 'number', required: true },
+                { key: 'price', label: 'Starting price (Rp) — empty = custom price', type: 'number' },
                 { key: 'extra_guest_price', label: 'Price per extra guest (Rp)', type: 'number' },
                 { key: 'features', label: 'Features (one per line)', type: 'lines', wide: true },
                 { key: 'support_summary', label: 'On-site support summary', placeholder: 'Tim on-site · 2 QR scanner' },
@@ -3355,7 +3355,7 @@ if (pricingManager) {
                 { key: 'cta_url', label: 'Button link (empty = demo page)', placeholder: '/demo' },
                 { key: 'position', label: 'Order', type: 'number' },
             ],
-            summary: (plan) => [plan.name, `${plan.price_formatted}${plan.is_highlighted ? ' · highlighted' : ''}`, plan.tagline],
+            summary: (plan) => [plan.name, `${plan.price_formatted ?? 'Custom price'}${plan.is_highlighted ? ' · highlighted' : ''}`, plan.tagline],
         },
         'comparison-rows': {
             fields: [

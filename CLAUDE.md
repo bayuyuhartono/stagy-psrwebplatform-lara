@@ -8,16 +8,50 @@ A headless, API-first **company-profile CMS + public website platform** (Laravel
 
 **Read this first:** `docs/PRD.md` is currently an *outline* — section headings only, no filled-in requirements. Treat its headings as scope and vocabulary, not as a specification. Do not invent acceptance criteria from a heading; ask the user for the detail before building against it.
 
-## Current State
+## Project Structure
 
-The repo is a **stock Laravel 13 skeleton**. None of the PRD exists yet:
+Most V1 CMS modules are built. The conventions below are established — copy the nearest sibling feature (e.g. `Pages`) rather than inventing a new shape, and record new decisions with the Boost `record-rule` tool.
 
-- `app/` contains only `Models/User.php`, `Http/Controllers/Controller.php`, `Providers/AppServiceProvider.php`
-- `routes/` has only `web.php` (returns the `welcome` view) and `console.php` — **there is no `routes/api.php`**
-- Migrations are the three Laravel defaults (users, cache, jobs); the only factory is `UserFactory`
-- `tests/` holds the two generated `ExampleTest` files
+```
+app/
+├── Features/<Feature>/          # business logic, grouped by feature
+│   ├── Actions/                 # one use case per class: CreatePageAction::handle()
+│   ├── Services/                # business rules (PageService)
+│   ├── Repositories/            # all query construction (PageRepository)
+│   ├── Enums/                   # string-backed enums (PageStatus)
+│   └── DataTransferObjects/ · Concerns/   # only where a feature needs them
+├── Http/
+│   ├── Controllers/
+│   │   ├── Api/V1/Admin/        # admin JSON API   — auth:sanctum, throttle:admin-api
+│   │   ├── Api/V1/Public/       # public JSON API  — throttle:public-api, locale, feature:<x>
+│   │   ├── Cms/                 # CMS Blade shells (authorize + return view)
+│   │   └── Public/              # public website pages rendered through the active theme
+│   ├── Requests/Api/V1/{Admin,Public}/ · Requests/Cms/ · Requests/Concerns/
+│   ├── Resources/Api/V1/        # API Resources, shared by admin & public (Public*Resource when shapes differ)
+│   └── Middleware/              # EnsureFeatureEnabled (`feature`), SetLocale (`locale`)
+├── Models/                      # Eloquent models stay flat here, not inside Features/
+├── Policies/                    # one per model; permission-based (`$user->hasPermission(...)`)
+├── Rules/ · Observers/ · Jobs/ · Mail/
+└── Providers/AppServiceProvider.php   # gates, observers, rate limiters, ThemeManager boot
 
-Practical consequence: whoever writes the first feature *establishes* the conventions for everything after it. Follow the target architecture below rather than improvising, and record decisions with the Boost `record-rule` tool as you go.
+routes/api.php      # everything under /api/v1/{admin,public}/…, named api.v1.{admin,public}.*
+routes/web.php      # /cms/* (named cms.*), sitemap.xml, robots.txt, public site per locale
+resources/themes/<slug>/        # theme.json manifest + views/{public,components,errors} (+ assets, lang)
+resources/views/cms/            # CMS admin views; components/cms/ holds its layouts
+config/{themes,localization,content_blocks,media,audit}.php   # project-specific config
+tests/Feature/      # Admin*ApiTest, Public*ApiTest, Cms*Test, Public*PagesTest, ArchitectureTest
+```
+
+### Where things go
+
+- **Controllers stay thin.** Admin API controllers: Form Request → Action (writes) or Repository (reads/listing) → API Resource. `tests/Feature/ArchitectureTest.php` enforces this — controllers, requests and resources must not use `DB` or the query `Builder`.
+- **Actions call a Service**, Services hold the rules, Repositories hold queries. Don't query models from Actions or controllers.
+- **CMS pages** (`Controllers/Cms`) only authorize with `Gate::authorize()` and return a view; the view's JS fetches data from `/api/v1/admin/...`.
+- **Public website pages** (`Controllers/Public`) currently read Feature Repositories/Services directly and render `public.*` views resolved by `ThemeManager` (active theme → fallback `default` → `resources/views`). They don't call the HTTP API yet. Keep the data shape aligned with the public API resources so a future headless frontend can switch over.
+- **Feature flags:** gate every module route with the `feature:<name>` middleware (backed by the `FeatureFlag` model; disabled → 404).
+- **Localization:** locales live in `config/localization.php` (`id` default, `en`). Translatable content uses a `translations` relation; validate with `Requests/Concerns/ValidatesTranslations` and the `LocalizedText` / `AvailableTranslation` rules.
+- **Enums** in `Features/` must be string-backed, and feature code must use strict equality (both enforced by `ArchitectureTest`).
+- **New model** ⇒ factory in `database/factories`, a Policy, and permission entries in `RolePermissionSeeder`.
 
 ## Commands
 
@@ -46,7 +80,7 @@ php artisan pail                         # tail application logs
 
 The CMS admin and the public website are both **clients of a versioned HTTP API**; nothing reads Eloquent models directly across that boundary. V1 renders the public site with Blade themes, but every page is specified to consume the same API a future Next.js frontend would. Keep public and admin APIs separated — different route groups, different auth, different resources.
 
-`bootstrap/app.php` already JSON-renders exceptions for `api/*` requests, **but no API route file is registered**. Adding one means running `php artisan install:api` or wiring `api:` into `->withRouting(...)` yourself — don't assume `routes/api.php` is loaded.
+`bootstrap/app.php` registers `routes/api.php`, enables `statefulApi()` (Sanctum, so the CMS can call the admin API with its session), aliases the `feature` and `locale` middleware, and JSON-renders exceptions for `api/*` requests.
 
 ### Feature-first layering
 

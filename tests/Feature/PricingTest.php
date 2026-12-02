@@ -1,6 +1,7 @@
 <?php
 
 use App\Features\Pricing\Services\PriceFormatter;
+use App\Features\Pricing\Services\PricingCatalog;
 use App\Features\Themes\Services\ThemeManager;
 use App\Models\FeatureFlag;
 use App\Models\Page;
@@ -69,6 +70,21 @@ test('a pricing manager can create, update, delete and restore a plan', function
 
     $this->assertDatabaseHas('audit_logs', ['event' => 'pricing-plan.created']);
     $this->assertDatabaseHas('audit_logs', ['event' => 'pricing-plan.restored']);
+});
+
+test('a plan without a price is a custom plan', function () {
+    actingAsPricingManager('pricing.create', 'pricing.update');
+
+    $id = $this->postJson('/api/v1/admin/pricing/plans', ['name' => 'Custom', 'price' => null, 'features' => []])
+        ->assertSuccessful()
+        ->assertJsonPath('data.price', null)
+        ->assertJsonPath('data.price_formatted', null)
+        ->assertJsonPath('data.is_custom_price', true)
+        ->json('data.id');
+
+    $this->putJson("/api/v1/admin/pricing/plans/{$id}", ['price' => 5_000_000])->assertSuccessful()->assertJsonPath('data.is_custom_price', false);
+    $this->putJson("/api/v1/admin/pricing/plans/{$id}", ['price' => null])->assertSuccessful()->assertJsonPath('data.price_formatted', null);
+    $this->postJson('/api/v1/admin/pricing/plans', ['name' => 'No price key', 'features' => []])->assertUnprocessable()->assertJsonValidationErrors('price');
 });
 
 test('the admin pricing lists are scoped to one language and ordered', function () {
@@ -156,8 +172,9 @@ test('pricing blocks render plans, the comparison table, add-ons and on-site sup
     FeatureFlag::factory()->create(['name' => 'pages', 'enabled' => true]);
 
     ['basic' => $basic, 'pro' => $pro, 'enterprise' => $enterprise] = seedIndonesianPlans();
-    PricingComparisonRow::factory()->create(['locale' => 'id', 'group_name' => 'Check-in di venue', 'label' => 'Alat tap kartu', 'values' => [$basic->id => false, $pro->id => '3', $enterprise->id => false]]);
-    PricingComparisonRow::factory()->create(['locale' => 'id', 'group_name' => 'Laporan', 'label' => 'Export Excel', 'values' => [$basic->id => true, $pro->id => true, $enterprise->id => true]]);
+    $custom = PricingPlan::factory()->create(['name' => 'Custom', 'price' => null, 'extra_guest_price' => null, 'position' => 4, 'locale' => 'id', 'cta_label' => 'Konsultasi Custom']);
+    PricingComparisonRow::factory()->create(['locale' => 'id', 'group_name' => 'Check-in di venue', 'label' => 'Alat tap kartu', 'values' => [$basic->id => false, $pro->id => '3', $enterprise->id => false, $custom->id => 'Sesuai kebutuhan']]);
+    PricingComparisonRow::factory()->create(['locale' => 'id', 'group_name' => 'Laporan', 'label' => 'Export Excel', 'values' => [$basic->id => true, $pro->id => true, $enterprise->id => true, $custom->id => true]]);
     PricingAddon::factory()->create(['locale' => 'id', 'name' => 'Laptop titik check-in', 'price' => 150_000, 'unit' => '/ unit']);
 
     Page::factory()->published()->create(['slug' => 'harga', 'locale' => 'id', 'blocks' => [
@@ -176,10 +193,26 @@ test('pricing blocks render plans, the comparison table, add-ons and on-site sup
         ->assertSee('Harga per event.')
         ->assertSee('Alat tap kartu')
         ->assertSee('Tidak termasuk')
-        ->assertSee('1 fitur ini ada di Basic, Professional, dan Enterprise.')
+        ->assertSee('Harga disesuaikan dengan kebutuhan event')
+        ->assertSee('Konsultasi<span class="sr-only"> Custom</span>', false)
+        ->assertSee('1 fitur ini ada di Basic, Professional, Enterprise, dan Custom.')
         ->assertSee('Laptop titik check-in')
         ->assertSee('Rp150.000')
-        ->assertSee('Tim on-site · 2 QR scanner');
+        ->assertSee('Tim on-site · 2 QR scanner')
+        // Phones compare one plan at a time, starting with the highlighted one.
+        ->assertSee('id="pricing-tab-'.$pro->id.'" aria-controls="pricing-panel-'.$pro->id.'" aria-selected="true"', false)
+        ->assertSee('id="pricing-tab-'.$basic->id.'" aria-controls="pricing-panel-'.$basic->id.'" aria-selected="false"', false)
+        ->assertSee('id="pricing-panel-'.$custom->id.'" aria-labelledby="pricing-tab-'.$custom->id.'" data-pricing-panel class="flex flex-col gap-3.5 hidden"', false);
+});
+
+test('a row where one plan pays an add-on stays in the comparison table', function () {
+    ['basic' => $basic, 'pro' => $pro, 'enterprise' => $enterprise] = seedIndonesianPlans();
+    PricingComparisonRow::factory()->create(['locale' => 'id', 'group_name' => 'Momen acara', 'label' => 'Door prize di layar besar', 'values' => [$basic->id => 'Add-on', $pro->id => true, $enterprise->id => true]]);
+
+    $pricing = app(PricingCatalog::class)->for('id');
+
+    expect($pricing['included_in_all'])->toBe([])
+        ->and($pricing['groups'][0]['rows'][0]['cells'])->toBe(['Add-on', true, true]);
 });
 
 test('the CMS pricing page is available to pricing viewers', function () {

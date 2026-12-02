@@ -26,15 +26,17 @@
         </ol>
     </x-public.container>
 @else
-    <x-public.container as="section" class="flex flex-col gap-10 py-22">
-        <x-public.section-heading :eyebrow="$data['eyebrow'] ?? null" :heading="$data['heading'] ?? null" :link="$data['link'] ?? null" />
-        <ol class="grid grid-cols-[repeat(auto-fit,minmax(13.75rem,1fr))] gap-6">
+    <x-public.container as="section" class="flex flex-col gap-7 py-14 md:gap-10 md:py-22">
+        <x-public.section-heading :eyebrow="$data['eyebrow'] ?? null" :heading="$data['heading'] ?? null" :link="$data['link'] ?? null" link-below-on-mobile />
+        {{-- Phones: one step per row, number beside the text. --}}
+        <ol class="grid gap-5 md:grid-cols-[repeat(auto-fit,minmax(13.75rem,1fr))] md:gap-6">
             @foreach ($items as $item)
-                <li class="flex flex-col gap-3.5 border-t-2 border-public-ink pt-4.5">
-                    <span class="text-2xl leading-none text-public-accent">{{ sprintf('%02d', $loop->iteration) }}</span>
+                <li class="flex items-baseline gap-4 border-t-2 border-public-ink pt-3.5 md:flex-col md:items-stretch md:gap-3.5 md:pt-4.5">
+                    <span class="text-xl leading-none text-public-accent md:text-2xl">{{ sprintf('%02d', $loop->iteration) }}</span>
                     <span class="text-sm leading-[1.7]">{{ $item['title'] ?? '' }}</span>
                 </li>
             @endforeach
         </ol>
+        <x-public.more-link :link="$data['link'] ?? null" class="self-start md:hidden" />
     </x-public.container>
 @endif

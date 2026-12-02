@@ -32,7 +32,7 @@
     "src": "_instrument-sans-600-normal-B7fBEWYG.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DgRo_Fa6.css",
+    "file": "assets/app-Cn2LuDzJ.css",
     "name": "app",
     "names": [
       "app.css"
@@ -41,7 +41,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-Dpk1ay1s.js",
+    "file": "assets/app-B5_fWmXz.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -89,7 +89,7 @@
     "isEntry": true
   },
   "resources/themes/stagy/stagy.js": {
-    "file": "assets/stagy-D4BwzH2U.js",
+    "file": "assets/stagy-4mIYlFIU.js",
     "name": "stagy",
     "src": "resources/themes/stagy/stagy.js",
     "isEntry": true

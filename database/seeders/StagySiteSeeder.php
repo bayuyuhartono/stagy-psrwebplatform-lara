@@ -23,6 +23,9 @@ class StagySiteSeeder extends Seeder
             StagyMenuSeeder::class,
             StagyBlogSeeder::class,
             StagyEnglishSeeder::class,
+            StagyFeatureScreenshotsSeeder::class,
+            // Upgrades pricing seeded from an older mockup; a no-op on fresh data.
+            StagyPricingUpgradeSeeder::class,
         ]);
 
         // Seeders run without model events, so the sitemap observer never fires.

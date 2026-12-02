@@ -106,3 +106,36 @@ document.querySelectorAll('[data-copy-link]').forEach((button) => {
         }
     });
 });
+
+/**
+ * Pricing comparison on phones (pricing_table block): a tab per plan, one
+ * panel visible at a time. Arrow keys move between tabs.
+ */
+document.querySelectorAll('[data-pricing-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[data-pricing-tab]')];
+    const panels = [...root.querySelectorAll('[data-pricing-panel]')];
+
+    const select = (index, focus = false) => {
+        tabs.forEach((tab, i) => {
+            const selected = i === index;
+            tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+            tab.tabIndex = selected ? 0 : -1;
+            panels[i]?.classList.toggle('hidden', !selected);
+        });
+        if (focus) tabs[index].focus();
+    };
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => select(index));
+        tab.addEventListener('keydown', (event) => {
+            const moves = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+            if (event.key in moves) {
+                event.preventDefault();
+                select((index + moves[event.key] + tabs.length) % tabs.length, true);
+            } else if (event.key === 'Home' || event.key === 'End') {
+                event.preventDefault();
+                select(event.key === 'Home' ? 0 : tabs.length - 1, true);
+            }
+        });
+    });
+});

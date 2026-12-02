@@ -127,6 +127,9 @@ class StagyEnglishSeeder extends Seeder
             ['200 guests included · automatic gate', 'On-site team · automatic gate', null, 'Talk to us about Enterprise', [
                 'Everything in Professional, plus:', 'Automatic gate, guests walk through without stopping', 'Automatic-gate ID card + lanyard + hardcase for every guest', 'Card reader at the help desk',
             ]],
+            ['For large events or special requirements', 'On-site team · scaled to your event', null, 'Talk to us about Custom', [
+                'Guest count & check-in points to fit your event', 'Any mix of QR scan, ID card tap and automatic gate', 'Multi-day or multi-venue events', 'Integrations & custom features as needed', 'Full branding on event pages & screens',
+            ]],
         ])->take($sourcePlans->count())->map(function (array $plan, int $position) use ($sourcePlans): PricingPlan {
             $source = $sourcePlans[$position];
 
@@ -141,18 +144,17 @@ class StagyEnglishSeeder extends Seeder
         $planIdsBySource = $sourcePlans->take($plans->count())->pluck('id')->combine($plans->pluck('id'));
 
         $comparison = [
-            ['Guests & pricing', 'Guests included'],
-            ['Guests & pricing', 'Per extra guest', ['Rp2.500' => 'IDR 2,500', 'Rp17.500' => 'IDR 17,500', 'Rp27.500' => 'IDR 27,500']],
-            ['Guests & pricing', 'Check-in method', ['Scan QR' => 'QR scan', 'Tap ID card' => 'ID card tap', 'Gate otomatis' => 'Automatic gate']],
+            ['Guests & check-in', 'Guests included', ['Sesuai kebutuhan' => 'As needed']],
+            ['Guests & check-in', 'Check-in method', ['Scan QR' => 'QR scan', 'Tap ID card' => 'ID card tap', 'Gate otomatis' => 'Automatic gate']],
             ['Registration & invitations', 'Import guest data from Excel'],
             ['Registration & invitations', 'Online registration link + approval'],
             ['Registration & invitations', 'VVIP / VIP / Regular guest levels'],
-            ['Registration & invitations', 'WhatsApp invitations', ['200 tamu' => '200 guests']],
+            ['Registration & invitations', 'WhatsApp invitations', ['200 tamu' => '200 guests', 'Sesuai kebutuhan' => 'As needed']],
             ['Registration & invitations', 'RSVP + QR e-ticket'],
-            ['Check-in at the venue', 'QR scanner', ['1 (cadangan)' => '1 (backup)']],
-            ['Check-in at the venue', 'Card tap reader'],
-            ['Check-in at the venue', 'Automatic gate (guests walk through without stopping)'],
-            ['Check-in at the venue', 'ID card + lanyard', ['ID card tap, tiap tamu' => 'Tap ID card, every guest', 'ID card gate + hardcase, tiap tamu' => 'Gate ID card + hardcase, every guest']],
+            ['Check-in at the venue', 'QR scanner', ['1 (cadangan)' => '1 (backup)', 'Sesuai kebutuhan' => 'As needed']],
+            ['Check-in at the venue', 'Card tap reader', ['Sesuai kebutuhan' => 'As needed']],
+            ['Check-in at the venue', 'Automatic gate (guests walk through without stopping)', ['Opsional' => 'Optional']],
+            ['Check-in at the venue', 'ID card + lanyard', ['ID card tap, tiap tamu' => 'Tap ID card, every guest', 'ID card gate + hardcase, tiap tamu' => 'Gate ID card + hardcase, every guest', 'Sesuai kebutuhan' => 'As needed']],
             ['Check-in at the venue', 'Welcome screen'],
             ['Check-in at the venue', 'Check-in per room & session'],
             ['Event moments', 'Door prize on the big screen'],
@@ -161,7 +163,7 @@ class StagyEnglishSeeder extends Seeder
             ['Reports', 'Real-time dashboard'],
             ['Reports', 'Daily & per-session reports'],
             ['Reports', 'Excel export'],
-            ['Team & support', 'On-site team on event day', ['1 tim' => '1 team']],
+            ['Team & support', 'On-site team on event day', ['1 tim' => '1 team', 'Sesuai kebutuhan' => 'As needed']],
         ];
 
         $sourceRows = PricingComparisonRow::query()->where('locale', 'id')->orderBy('position')->get();
@@ -373,11 +375,12 @@ class StagyEnglishSeeder extends Seeder
                 ['type' => 'page_header', 'data' => [
                     'eyebrow' => 'Plans & pricing',
                     'heading' => 'Clear pricing per event. *No* subscription.',
-                    'intro' => 'Every plan includes 200 guests, the system, WhatsApp invitations, check-in devices and an on-site team. More guests? Just add them per guest.',
+                    'intro' => 'Basic to Enterprise include 200 guests, the system, WhatsApp invitations, check-in devices and an on-site team. More guests? Just add them per guest. Need a bigger scale or a special flow? Go with Custom.',
+                    'align' => 'center',
                 ]],
                 ['type' => 'pricing_cards', 'data' => [
                     'variant' => 'full',
-                    'note' => 'Prices per event. [To confirm: duration included & whether VAT is included]',
+                    'note' => 'Prices per event, excluding VAT where applicable.',
                 ]],
                 ['type' => 'pricing_table', 'data' => [
                     'eyebrow' => 'Comparison',
@@ -400,13 +403,13 @@ class StagyEnglishSeeder extends Seeder
                     'show_whatsapp' => true,
                     'items' => [
                         ['question' => 'Can guests check in with a phone?', 'answer' => 'Yes. QR codes can be scanned with a phone camera or a scanner. The Professional plan uses ID cards that guests simply tap on a card reader, and Enterprise uses an automatic gate so guests walk through without stopping.'],
-                        ['question' => 'Does it work for multi-day events or several rooms?', 'answer' => 'Yes. Check-in can be split per room and per session. [To confirm: cost of additional days]'],
-                        ['question' => 'Is my client’s guest data safe?', 'answer' => 'Guest data is only visible to authorised admins. [To confirm: compliance with Indonesia’s PDP Law and data storage details]'],
-                        ['question' => 'Do we need internet at the venue?', 'answer' => '[Answer from the team: connectivity requirements at the venue]'],
-                        ['question' => 'How long does setup take before the event?', 'answer' => '[Answer from the team: estimated setup time]'],
-                        ['question' => 'Can the invitation & e-ticket design be customised?', 'answer' => '[Answer from the team: custom design options]'],
-                        ['question' => 'Can we use the organiser’s or client’s branding?', 'answer' => '[Answer from the team: organiser/client branding options on invitations, e-tickets and the welcome screen]'],
-                        ['question' => 'How does payment work?', 'answer' => '[Answer from the team: payment terms & methods]'],
+                        ['question' => 'Does it work for multi-day events or several rooms?', 'answer' => 'Yes. Check-in can be split per room and per session. For events over several days or venues, choose the Custom plan and we will prepare a quote.'],
+                        ['question' => 'Is my client’s guest data safe?', 'answer' => 'Guest data is only visible to authorised admins. Event data can be downloaded while the plan is active and is deleted once its retention period ends.'],
+                        ['question' => 'Do we need internet at the venue?', 'answer' => 'Yes. Check-in, the welcome screen and the door prize run in the browser and need a connection to the server. Set up a dedicated network for the crew, separate from guest Wi-Fi, and test it at the check-in points no later than the day before.'],
+                        ['question' => 'How long does setup take before the event?', 'answer' => 'Preparation starts once we receive the first payment and the initial guest data. The final guest list is due three days before the event; small changes are possible until the day before.'],
+                        ['question' => 'Can the invitation & e-ticket design be customised?', 'answer' => 'Yes, on every plan. We match the invitation and e-ticket design to the client’s event theme.'],
+                        ['question' => 'Can we use the organiser’s or client’s branding?', 'answer' => 'Yes, on every plan. The organiser’s or client’s logo and colours can go on invitations, e-tickets and the welcome screen.'],
+                        ['question' => 'How does payment work?', 'answer' => 'Payment comes in three parts: 50% on confirmation, 40% before the event day and 10% after the report is handed over. Prices exclude VAT where applicable.'],
                     ],
                 ]],
             ]],
@@ -430,19 +433,7 @@ class StagyEnglishSeeder extends Seeder
                 ['type' => 'legal_sections', 'data' => [
                     'eyebrow' => 'Legal',
                     'heading' => 'Terms & Conditions',
-                    'updated' => 'Last updated: [date]',
-                    'intro' => '[Opening paragraph from the legal team: who the parties to this agreement are and when it takes effect once an organiser uses Stagy.]',
-                    'sections' => collect([
-                        'Definitions' => 'terms such as Service, Organiser, Client, Guest and Event',
-                        'Scope of service' => 'what each plan and add-on includes',
-                        'Orders & payment' => 'payment terms, methods and deadlines',
-                        'Cancellation & rescheduling' => 'refund and event rescheduling rules',
-                        'Organiser obligations' => 'complete guest data, client consent, venue access',
-                        'Guest data & privacy' => 'data ownership, retention and a reference to the Privacy Policy',
-                        'Limitation of liability' => 'network outages, venue equipment, force majeure',
-                        'Governing law' => 'jurisdiction and dispute resolution',
-                        'Changes to these terms' => 'how Stagy announces changes',
-                    ])->map(fn (string $topic, string $title): array => ['title' => $title, 'body' => "[Content from the legal team: {$topic}.]"])->values()->all(),
+                    ...(require __DIR__.'/content/stagy/legal.php')['en']['terms'],
                     'closing' => 'Questions about these terms? Reach us on WhatsApp or by email. See also the Privacy Policy.',
                 ]],
             ]],
@@ -451,16 +442,7 @@ class StagyEnglishSeeder extends Seeder
                 ['type' => 'legal_sections', 'data' => [
                     'eyebrow' => 'Legal',
                     'heading' => 'Privacy Policy',
-                    'updated' => 'Last updated: [date]',
-                    'intro' => '[Opening paragraph from the legal team about Stagy’s commitment to the personal data of organisers, clients and guests.]',
-                    'sections' => collect([
-                        'Data we collect' => 'organiser data, guest data and technical data',
-                        'How we use data' => 'the purposes of processing',
-                        'Storage & security' => 'location, retention period and safeguards',
-                        'Sharing data with others' => 'WhatsApp, email and hosting providers',
-                        'Your rights' => 'access, correction and deletion under Indonesia’s PDP Law',
-                        'Contact' => 'how to reach the data controller',
-                    ])->map(fn (string $topic, string $title): array => ['title' => $title, 'body' => "[Content from the legal team: {$topic}.]"])->values()->all(),
+                    ...(require __DIR__.'/content/stagy/legal.php')['en']['privacy'],
                 ]],
             ]],
         ];
