@@ -6,6 +6,7 @@ use App\Features\Themes\Services\ThemeManager;
 use App\Jobs\SendContactMessageEmails;
 use App\Mail\ContactMessageAutoReply;
 use App\Mail\ContactMessageNotification;
+use App\Mail\DemoRequestAutoReply;
 use App\Models\ContactMessage;
 use App\Models\EmailSetting;
 use App\Models\FeatureFlag;
@@ -14,6 +15,7 @@ use App\Models\Permission;
 use App\Models\PricingPlan;
 use App\Models\Role;
 use App\Models\User;
+use App\Models\WebsiteSetting;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
@@ -98,16 +100,47 @@ test('the notification email lists the demo details and no auto reply is sent wi
     (new SendContactMessageEmails($message))->handle(app(EmailSettingRepository::class), app(EmailConfigurationService::class));
 
     Mail::assertSent(ContactMessageNotification::class, function (ContactMessageNotification $mail): bool {
-        $mail->assertSeeInHtml('New demo request')
+        $mail->assertSeeInHtml('Permintaan demo baru')
             ->assertSeeInHtml('0812 0000 1111')
-            ->assertSeeInHtml('> 2,000 guests')
-            ->assertSeeInHtml('12 Dec 2026')
-            ->assertSeeInHtml('Enterprise');
+            ->assertSeeInHtml('&gt; 2.000 tamu')
+            ->assertSeeInHtml('12 Desember 2026')
+            ->assertSeeInHtml('Enterprise')
+            ->assertSeeInHtml('https://wa.me/6281200001111?text=')
+            ->assertSeeInHtml('Balas via WhatsApp')
+            ->assertSeeInHtml(url('/cms/messages'));
 
-        return $mail->hasTo('sales@stagy.id');
+        return $mail->hasTo('sales@stagy.id')
+            && $mail->hasSubject('Permintaan demo: PT Contoh · > 2.000 tamu · 12 Des 2026 · Enterprise');
     });
     Mail::assertNotSent(ContactMessageAutoReply::class);
+    Mail::assertNotSent(DemoRequestAutoReply::class);
 });
+
+test('a demo request gets a confirmation in the visitor\'s language with the site contact', function (string $locale, string $subject, string $nextStep, string $pricingPath) {
+    EmailSetting::factory()->create(['enabled' => true, 'notification_to' => null, 'auto_reply_enabled' => true, 'auto_reply_body' => 'Catatan tambahan dari tim.']);
+    WebsiteSetting::factory()->create(['group' => 'contact', 'settings' => ['whatsapp' => '081288855773', 'business_hours' => ['id' => 'Senin–Jumat, 09.00–17.00 WIB', 'en' => 'Monday–Friday, 9am–5pm WIB'], 'address' => 'Surabaya']]);
+    $message = ContactMessage::factory()->create([
+        'form_type' => 'demo', 'locale' => $locale, 'name' => 'Budi', 'email' => 'budi@example.com', 'whatsapp' => '0812 0000 1111',
+        'company' => 'PT Contoh', 'guest_estimate' => 'under_500', 'event_date' => '2027-01-14',
+    ]);
+    Mail::fake();
+
+    (new SendContactMessageEmails($message))->handle(app(EmailSettingRepository::class), app(EmailConfigurationService::class));
+
+    Mail::assertSent(DemoRequestAutoReply::class, function (DemoRequestAutoReply $mail) use ($subject, $nextStep, $pricingPath): bool {
+        $mail->assertSeeInHtml($nextStep)
+            ->assertSeeInHtml('PT Contoh')
+            ->assertSeeInHtml('https://wa.me/6281288855773')
+            ->assertSeeInHtml(url($pricingPath))
+            ->assertSeeInHtml('Catatan tambahan dari tim.');
+
+        return $mail->hasTo('budi@example.com') && $mail->hasSubject($subject.config('app.name'));
+    });
+    Mail::assertNotSent(ContactMessageAutoReply::class);
+})->with([
+    'Indonesian' => ['id', 'Permintaan demo Anda sudah kami terima · ', 'Langkah berikutnya', '/harga'],
+    'English' => ['en', 'We have received your demo request · ', 'What happens next', '/en/pricing'],
+]);
 
 test('the inbox can be filtered to demo requests and exposes their details', function () {
     $role = Role::factory()->create();
