@@ -201,7 +201,7 @@ class StagyPageSeeder extends Seeder
                 ]],
                 ['type' => 'pricing_cards', 'data' => [
                     'variant' => 'full',
-                    'note' => 'Harga per event, belum termasuk PPN (bila berlaku).',
+                    'note' => 'Harga per event, belum termasuk PPN (bila berlaku). Acara di luar Surabaya dikenakan biaya transport, akomodasi & makan tim.',
                 ]],
                 ['type' => 'pricing_table', 'data' => [
                     'eyebrow' => 'Perbandingan',
@@ -231,6 +231,7 @@ class StagyPageSeeder extends Seeder
                         ['question' => 'Bisa custom desain undangan & e-ticket?', 'answer' => 'Bisa, di semua paket. Desain undangan dan e-ticket kami sesuaikan dengan tema acara klien.'],
                         ['question' => 'Bisa pakai branding EO atau klien?', 'answer' => 'Bisa, di semua paket. Logo dan warna EO atau klien bisa dipasang di undangan, e-ticket, dan layar welcome.'],
                         ['question' => 'Bagaimana sistem pembayarannya?', 'answer' => 'Pembayaran dibagi dua: 50% saat konfirmasi dan 50% sebelum hari acara. Harga belum termasuk PPN bila berlaku.'],
+                        ['question' => 'Bisa untuk acara di luar Surabaya?', 'answer' => 'Bisa. Tim kami berbasis di Surabaya, jadi untuk acara di luar Surabaya ada tambahan biaya transport, akomodasi, dan makan per orang tim yang bertugas. Rinciannya kami cantumkan di penawaran.'],
                     ],
                 ]],
             ]],

@@ -62,7 +62,10 @@ return [
         'submit' => 'Kirim permintaan demo',
         'sending' => 'Mengirim…',
         'required_note' => 'wajib diisi',
+        'success_title' => 'Permintaan demo terkirim!',
         'success' => 'Terima kasih! Permintaan demo Anda sudah kami terima. Tim kami akan menghubungi Anda melalui WhatsApp pada jam kerja.',
+        'success_ok' => 'Oke, mengerti',
+        'success_close' => 'Tutup',
         'error' => 'Permintaan belum terkirim. Periksa kembali isian yang ditandai, lalu coba lagi.',
         'captcha' => 'Selesaikan captcha terlebih dahulu.',
         'errors' => [

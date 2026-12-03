@@ -32,7 +32,7 @@
     "src": "_instrument-sans-600-normal-B7fBEWYG.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-C_CGmC5o.css",
+    "file": "assets/app-C9DnFli2.css",
     "name": "app",
     "names": [
       "app.css"
@@ -89,7 +89,7 @@
     "isEntry": true
   },
   "resources/themes/stagy/stagy.js": {
-    "file": "assets/stagy-4mIYlFIU.js",
+    "file": "assets/stagy-DfAn7X3P.js",
     "name": "stagy",
     "src": "resources/themes/stagy/stagy.js",
     "isEntry": true

@@ -380,7 +380,7 @@ class StagyEnglishSeeder extends Seeder
                 ]],
                 ['type' => 'pricing_cards', 'data' => [
                     'variant' => 'full',
-                    'note' => 'Prices per event, excluding VAT where applicable.',
+                    'note' => 'Prices per event, excluding VAT where applicable. Events outside Surabaya carry crew transport, accommodation and meal costs.',
                 ]],
                 ['type' => 'pricing_table', 'data' => [
                     'eyebrow' => 'Comparison',
@@ -410,6 +410,7 @@ class StagyEnglishSeeder extends Seeder
                         ['question' => 'Can the invitation & e-ticket design be customised?', 'answer' => 'Yes, on every plan. We match the invitation and e-ticket design to the client’s event theme.'],
                         ['question' => 'Can we use the organiser’s or client’s branding?', 'answer' => 'Yes, on every plan. The organiser’s or client’s logo and colours can go on invitations, e-tickets and the welcome screen.'],
                         ['question' => 'How does payment work?', 'answer' => 'Payment comes in two parts: 50% on confirmation and 50% before the event day. Prices exclude VAT where applicable.'],
+                        ['question' => 'Can you handle events outside Surabaya?', 'answer' => 'Yes. Our team is based in Surabaya, so events outside Surabaya carry extra transport, accommodation and meal costs for each crew member on duty. We list these in your quote.'],
                     ],
                 ]],
             ]],

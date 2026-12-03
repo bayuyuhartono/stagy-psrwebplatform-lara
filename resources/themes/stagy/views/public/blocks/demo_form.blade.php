@@ -108,7 +108,6 @@
             <script src="https://www.google.com/recaptcha/api.js" async defer></script>
         @endif
 
-        <div data-demo-success role="status" aria-live="polite" class="hidden rounded-xl bg-public-mint p-4 text-sm leading-[1.7] text-public-deep">{{ $data['success_message'] ?? __('theme::site.demo.success') }}</div>
         <div data-demo-error role="alert" class="hidden rounded-xl bg-red-50 p-4 text-sm leading-[1.7] text-red-800"></div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -116,4 +115,26 @@
             <span class="text-xs text-public-muted">{!! $requiredMark !!} {{ __('theme::site.demo.required_note') }}</span>
         </div>
     </form>
+
+    <dialog
+        data-demo-success
+        aria-labelledby="demo-success-title"
+        class="m-auto w-[min(28rem,calc(100%-2.5rem))] rounded-[1.75rem] border border-public-line bg-public-paper p-0 text-public-ink shadow-[0_24px_48px_rgba(30,41,86,0.18)] backdrop:bg-public-ink/50 backdrop:backdrop-blur-sm"
+    >
+        <div class="relative flex flex-col items-center gap-4 px-7 pt-10 pb-7 text-center">
+            <form method="dialog" class="absolute top-4 right-4">
+                <button type="submit" aria-label="{{ __('theme::site.demo.success_close') }}" class="flex size-9 items-center justify-center rounded-full text-public-muted transition hover:bg-public-mist hover:text-public-ink">
+                    <x-public.icon name="close" class="size-4.5" />
+                </button>
+            </form>
+            <span class="flex size-16 items-center justify-center rounded-full bg-public-mint text-public-deep">
+                <x-public.icon name="check" class="size-8" stroke-width="2.5" />
+            </span>
+            <h2 id="demo-success-title" class="text-xl font-semibold">{{ __('theme::site.demo.success_title') }}</h2>
+            <p class="text-sm leading-[1.7] text-public-muted">{{ $data['success_message'] ?? __('theme::site.demo.success') }}</p>
+            <form method="dialog" class="mt-2 w-full">
+                <button type="submit" autofocus class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-public-ink px-6 text-sm tracking-[0.04em] text-white transition hover:bg-public-deep">{{ __('theme::site.demo.success_ok') }}</button>
+            </form>
+        </div>
+    </dialog>
 </x-public.container>

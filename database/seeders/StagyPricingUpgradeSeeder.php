@@ -29,13 +29,13 @@ class StagyPricingUpgradeSeeder extends Seeder
 
     /** @var array<string, string> placeholder copy on the pricing and FAQ pages => the answer now known */
     private const ANSWERED_PLACEHOLDERS = [
-        'Harga per event. [Konfirmasi: durasi yang termasuk & sudah/belum termasuk PPN]' => 'Harga per event, belum termasuk PPN (bila berlaku).',
+        'Harga per event. [Konfirmasi: durasi yang termasuk & sudah/belum termasuk PPN]' => 'Harga per event, belum termasuk PPN (bila berlaku). Acara di luar Surabaya dikenakan biaya transport, akomodasi & makan tim.',
         'Bisa. Check-in bisa dipisah per ruangan dan per sesi. [Konfirmasi: biaya untuk hari tambahan]' => 'Bisa. Check-in bisa dipisah per ruangan dan per sesi. Untuk event lebih dari satu hari atau di beberapa lokasi, pilih paket Custom dan kami siapkan penawarannya.',
         'Data tamu hanya bisa dilihat admin yang berwenang. [Konfirmasi: kepatuhan UU PDP dan detail penyimpanan data]' => 'Data tamu hanya bisa dilihat admin yang berwenang. Data event bisa diunduh selama masa aktif paket dan dihapus setelah masa simpannya berakhir.',
         '[Jawaban dari tim: kebutuhan koneksi di venue]' => 'Perlu. Check-in, layar welcome, dan door prize berjalan di browser dan butuh koneksi ke server. Siapkan jaringan khusus panitia yang terpisah dari Wi-Fi tamu, lalu uji coba di titik check-in paling lambat H-1.',
         '[Jawaban dari tim: estimasi waktu setup]' => 'Persiapan dimulai setelah pembayaran pertama dan data awal tamu kami terima. Data final tamu paling lambat H-3, perubahan kecil masih bisa sampai H-1.',
         '[Jawaban dari tim: termin & metode pembayaran]' => 'Pembayaran dibagi dua: 50% saat konfirmasi dan 50% sebelum hari acara. Harga belum termasuk PPN bila berlaku.',
-        'Prices per event. [To confirm: duration included & whether VAT is included]' => 'Prices per event, excluding VAT where applicable.',
+        'Prices per event. [To confirm: duration included & whether VAT is included]' => 'Prices per event, excluding VAT where applicable. Events outside Surabaya carry crew transport, accommodation and meal costs.',
         'Yes. Check-in can be split per room and per session. [To confirm: cost of additional days]' => 'Yes. Check-in can be split per room and per session. For events over several days or venues, choose the Custom plan and we will prepare a quote.',
         'Guest data is only visible to authorised admins. [To confirm: compliance with Indonesia’s PDP Law and data storage details]' => 'Guest data is only visible to authorised admins. Event data can be downloaded while the plan is active and is deleted once its retention period ends.',
         '[Answer from the team: connectivity requirements at the venue]' => 'Yes. Check-in, the welcome screen and the door prize run in the browser and need a connection to the server. Set up a dedicated network for the crew, separate from guest Wi-Fi, and test it at the check-in points no later than the day before.',

@@ -8,7 +8,8 @@ import.meta.glob('./assets/images/**', { eager: true, query: '?url', import: 'de
  */
 document.querySelectorAll('[data-demo-form]').forEach((form) => {
     const messages = JSON.parse(form.dataset.messages || '{}');
-    const success = form.querySelector('[data-demo-success]');
+    // The success dialog sits beside the form (a <dialog> can't nest in a <form>), inside the same block.
+    const success = form.parentElement.querySelector('dialog[data-demo-success]');
     const error = form.querySelector('[data-demo-error]');
     const submit = form.querySelector('[data-demo-submit]');
     const submitLabel = submit.textContent;
@@ -33,9 +34,13 @@ document.querySelectorAll('[data-demo-form]').forEach((form) => {
         markInvalid(fields);
     };
 
+    // Clicking the backdrop (the dialog element itself, outside its panel) closes it.
+    success.addEventListener('click', (event) => {
+        if (event.target === success) success.close();
+    });
+
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        success.classList.add('hidden');
         error.classList.add('hidden');
 
         const invalid = [...form.elements].filter((input) => input.name && input.willValidate && !input.checkValidity()).map((input) => input.name);
@@ -77,8 +82,7 @@ document.querySelectorAll('[data-demo-form]').forEach((form) => {
                 syncEmptyDates();
                 markInvalid([]);
                 window.grecaptcha?.reset();
-                success.classList.remove('hidden');
-                success.focus?.();
+                success.showModal();
             } else {
                 const payload = await response.json().catch(() => ({}));
                 showError(Object.keys(payload.errors ?? {}), messages.error);
