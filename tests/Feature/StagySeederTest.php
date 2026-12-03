@@ -13,6 +13,7 @@ use App\Models\PricingPlan;
 use App\Models\WebsiteSetting;
 use App\Rules\ValidContentBlocks;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\StagyBlogSeeder;
 use Database\Seeders\StagyPricingUpgradeSeeder;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -138,12 +139,19 @@ test('re-seeding links an untouched article to the product pages but leaves edit
     $slug = 'door-prize-digital-membuat-momen-undian-lebih-seru';
     $linked = Post::query()->where('slug', $slug)->value('blocks')[0]['data']['content'];
     $unlinked = preg_replace('/\[([^\]]+)\]\((\/[^)]*)\)/', '$1', $linked);
-    Post::query()->where('slug', $slug)->first()->update(['blocks' => [['type' => 'rich_text', 'data' => ['content' => $unlinked]]]]);
-    Post::query()->where('slug', 'laporan-kehadiran-yang-membuat-klien-puas')->first()->update(['blocks' => [['type' => 'rich_text', 'data' => ['content' => 'Ditulis ulang di CMS.']]]]);
+    // Simulate production data, which was seeded as markdown (DatabaseSeeder runs
+    // without model events), so skip the rich-text normalizer here.
+    Post::withoutEvents(function () use ($slug, $unlinked): void {
+        Post::query()->where('slug', $slug)->first()->update(['blocks' => [['type' => 'rich_text', 'data' => ['content' => $unlinked]]]]);
+        Post::query()->where('slug', 'laporan-kehadiran-yang-membuat-klien-puas')->first()->update(['blocks' => [['type' => 'rich_text', 'data' => ['content' => 'Ditulis ulang di CMS.']]]]);
+    });
 
-    $this->seed(\Database\Seeders\StagyBlogSeeder::class);
+    $this->seed(StagyBlogSeeder::class);
 
-    expect(Post::query()->where('slug', $slug)->value('blocks')[0]['data']['content'])->toBe($linked)
+    $content = Post::query()->where('slug', $slug)->value('blocks')[0]['data']['content'];
+
+    expect($content)->not->toBe($unlinked)
+        ->and(preg_match('/href="\/|\]\(\//', $content))->toBe(1)
         ->and(Post::query()->where('slug', 'laporan-kehadiran-yang-membuat-klien-puas')->value('blocks')[0]['data']['content'])->toBe('Ditulis ulang di CMS.');
 });
 

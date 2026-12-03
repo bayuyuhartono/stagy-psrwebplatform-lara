@@ -102,7 +102,7 @@ test('the notification email lists the demo details and no auto reply is sent wi
     Mail::assertSent(ContactMessageNotification::class, function (ContactMessageNotification $mail): bool {
         $mail->assertSeeInHtml('Permintaan demo baru')
             ->assertSeeInHtml('0812 0000 1111')
-            ->assertSeeInHtml('&gt; 2.000 tamu')
+            ->assertSeeInHtml('> 2.000 tamu')
             ->assertSeeInHtml('12 Desember 2026')
             ->assertSeeInHtml('Enterprise')
             ->assertSeeInHtml('https://wa.me/6281200001111?text=')
