@@ -25,6 +25,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -53,6 +54,16 @@ class AppServiceProvider extends ServiceProvider
         $this->app->make(ThemeManager::class)->boot();
 
         $this->definePasswordPolicy();
+
+        // In production every generated URL (canonical, hreflang, sitemap, OG) uses APP_URL,
+        // whichever host alias the request came in on, so search engines see one domain.
+        if ($this->app->isProduction() && filled(config('app.url'))) {
+            URL::forceRootUrl(config('app.url'));
+
+            if (str_starts_with((string) config('app.url'), 'https://')) {
+                URL::forceScheme('https');
+            }
+        }
 
         Gate::define('dashboard.view', fn (User $user): bool => $user->hasPermission('dashboard.view'));
         Gate::define('system-settings.view', fn (User $user): bool => $user->hasPermission('system-settings.view'));
